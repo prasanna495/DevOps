@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scient Student Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: lightblue;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+      margin: 0;
+      min-height: 100vh;
+      box-sizing: border-box;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Red Sparkles Background Layer */
+    .sparkles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .sparkle {
+      position: absolute;
+      background-color: red;
+      border-radius: 50%;
+      box-shadow: 0 0 6px 2px rgba(255, 0, 0, 0.75);
+      opacity: 0;
+      animation: twinkle 2.5s infinite ease-in-out;
+    }
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0;
+        transform: scale(0.4);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.2);
+      }
+    }
+    .container {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      width: 100%;
+      max-width: 400px;
+      height: fit-content;
+      position: relative;
+      z-index: 1; /* Keeps Scient Student Login clearly visible above sparkles */
+    }
+    h2 {
+      text-align: center;
+      margin-top: 0;
+    }
+    marquee {
+      color: #2563eb;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    label {
+      display: block;
+      margin-top: 14px;
+      font-weight: bold;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    .radio-group {
+      margin-top: 6px;
+    }
+    .radio-group label {
+      display: inline;
+      font-weight: normal;
+      margin-right: 12px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 20px;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1d4ed8;
+    }
+    .toggle-link {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+    .toggle-link a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .toggle-link a:hover {
+      text-decoration: underline;
+    }
+    .hidden {
+      display: none;
+    }
+    .message {
+      text-align: center;
+      margin-top: 12px;
+      color: #16a34a;
+      font-weight: bold;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Red Sparkles Layer -->
+  <div class="sparkles" id="sparklesContainer"></div>
+
+  <div class="container">
+    <!-- LOGIN FORM (Visible by default) -->
+    <form id="loginForm" action="#" method="post" onsubmit="handleLogin(event)">
+      <h2>Scient Student Login</h2>
+      <marquee behavior="scroll" direction="left">Welcome to Scient</marquee>
+
+      <label for="loginUser">Username or Email:</label>
+      <input type="text" id="loginUser" name="loginUser" placeholder="Enter username or email" required />
+
+      <label for="loginPassword">Password:</label>
+      <input type="password" id="loginPassword" name="loginPassword" placeholder="Enter password" required />
+
+      <button type="submit">Login</button>
+      <div id="loginMsg" class="message"></div>
+
+      <div class="toggle-link">
+        New student? <a onclick="showForm('register')">Register here</a>
+      </div>
+    </form>
+
+    <!-- REGISTRATION FORM -->
+    <form id="registerForm" class="hidden" action="#" method="post" onsubmit="handleRegister(event)">
+      <h2>Scient Student Registration Form</h2>
+      <marquee behavior="scroll" direction="left">Welcome to Scient</marquee>
+
+      <!-- First Name (Text Box) -->
+      <label for="firstName">First Name:</label>
+      <input type="text" id="firstName" name="firstName" placeholder="Enter first name"/>
+
+      <!-- Last Name (Text Box) -->
+      <label for="lastName">Last Name:</label>
+      <input type="text" id="lastName" name="lastName" placeholder="Enter last name"/>
+
+      <!-- Gender (Radio Buttons) -->
+      <label>Gender:</label>
+      <div class="radio-group">
+        <input type="radio" id="male" name="gender" value="Male" />
+        <label for="male">Male</label>
+
+        <input type="radio" id="female" name="gender" value="Female" />
+        <label for="female">Female</label>
+
+        <input type="radio" id="other" name="gender" value="Other" />
+        <label for="other">Other</label>
+      </div>
+
+      <!-- Date of Birth (Date Field) -->
+      <label for="dob">Date of Birth:</label>
+      <input type="date" id="dob" name="dob" />
+
+      <!-- Languages Known (Dropdown) -->
+      <label for="languages">Languages Known:</label>
+      <select id="languages" name="languages">
+        <option value="">-- Select a Language --</option>
+        <option value="English">English</option>
+        <option value="Telugu">Telugu</option>
+        <option value="Hindi">Hindi</option>
+        <option value="Tamil">Tamil</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <!-- Address (Text Area) -->
+      <label for="address">Address:</label>
+      <textarea id="address" name="address" rows="4" placeholder="Enter your address" ></textarea>
+
+      <button type="submit">Submit</button>
+      <div id="registerMsg" class="message"></div>
+
+      <div class="toggle-link">
+        Already registered? <a onclick="showForm('login')">Login here</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Create small red sparkles in the background
+    const sparklesContainer = document.getElementById('sparklesContainer');
+    const sparkleCount = 60;
+
+    for (let i = 0; i < sparkleCount; i++) {
+      const sparkle = document.createElement('div');
+      sparkle.classList.add('sparkle');
+      sparkle.style.left = Math.random() * 100 + '%';
+      sparkle.style.top = Math.random() * 100 + '%';
+      sparkle.style.animationDelay = Math.random() * 3 + 's';
+      sparkle.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+      const size = 3 + Math.random() * 4;
+      sparkle.style.width = size + 'px';
+      sparkle.style.height = size + 'px';
+      sparklesContainer.appendChild(sparkle);
+    }
+
+    function showForm(formType) {
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      document.getElementById('loginMsg').textContent = '';
+      document
